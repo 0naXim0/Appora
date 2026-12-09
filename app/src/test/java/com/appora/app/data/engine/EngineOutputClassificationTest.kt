@@ -14,7 +14,7 @@ import org.junit.Test
 
 /**
  * Ground-truth fixtures below were captured from the real bundled engine
- * (libappora-engine.so, Appora 1.3.0 build) executed against its exact
+ * (libappora-engine.so, release engine build) executed against its exact
  * on-device environment.
  */
 class EngineOutputClassificationTest {
@@ -37,7 +37,7 @@ class EngineOutputClassificationTest {
 
     @Test
     fun `success json plus APPORA status noise is not an error`() {
-        // 1.3.0 misread this exact combination as "engine error: APPORA_STATUS sap=cached".
+        // This combination must never be misread as an engine error.
         val stdout = """{"level":"info","message":"store session ready"}
             {"success":true,"app":{"id":1},"alreadyOwned":false}"""
         val stderr = "APPORA_STATUS sap=cached\n"

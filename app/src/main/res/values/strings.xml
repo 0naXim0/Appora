@@ -404,7 +404,7 @@
     <string name="onboarding_skip">Skip</string>
 
     <!-- Misc -->
-<!-- 1.4.0 additions -->
+<!-- Additional settings strings -->
     <string name="settings_accounts">Accounts</string>
     <string name="settings_account_switch">Switch account</string>
     <string name="settings_account_add">Add account</string>
@@ -420,7 +420,7 @@
     <string name="batch_ids_hint">123456789, 987654321:8843112 …</string>
     <string name="batch_ids_help">Paste App Store app IDs, separated by commas, spaces or new lines. Optional: pin an exact version with appID:versionID to download that specific version.</string>
     <string name="batch_resolve">Resolve apps</string>
-<!-- 1.6.1 diagnostics -->
+<!-- Diagnostics -->
     <string name="settings_support">Diagnostics and support</string>
     <string name="settings_support_desc">Everything Appora did on this device — engine calls, downloads, navigation — is recorded in a local log. Share it with the developer to pinpoint any issue.</string>
     <string name="settings_share_logs">Share debug logs</string>

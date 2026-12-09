@@ -78,7 +78,7 @@ class IpatoolEngine(private val context: Context) {
     }
 
     /**
-     * Moves any engine cache left by Appora 1.1.0 (which pointed XDG_CACHE_HOME
+     * Moves any engine cache left by earlier Appora builds (which pointed XDG_CACHE_HOME
      * at the OS-managed cacheDir) into the persistent location, then removes
      * the legacy directory.
      */
@@ -578,7 +578,7 @@ class IpatoolEngine(private val context: Context) {
             // are launched standalone, so an unhandled exception would go to
             // the thread's uncaught handler and kill the process. Draining is
             // wrapped so a stream closed mid-read is the expected end of the
-            // stream, not a crash. (1.6.2 fix for the InterruptedIOException
+            // stream, not a crash. (InterruptedIOException handling for the
             // "read interrupted by close() on another thread" class of fatal
             // crashes: every cancelled search, timed-out call or fast
             // back-navigation destroyed the process while these readers were
@@ -739,7 +739,7 @@ class IpatoolEngine(private val context: Context) {
          * progress/status chatter (APPORA_STATUS, APPORA_PROGRESS_*, go runtime
          * noise), so an error is fabricated from raw stderr ONLY when there is
          * no JSON error AND no success object AND stderr has real content left
-         * after the known status lines are stripped. Before 1.4.0 every
+         * after the known status lines are stripped. Previously, every
          * successful engine call that streamed a status line (for example
          * `APPORA_STATUS sap=cached`) was misread as an engine error.
          */

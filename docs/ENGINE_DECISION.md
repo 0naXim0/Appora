@@ -186,7 +186,7 @@ export CXX=$TOOLCHAIN/aarch64-linux-android29-clang++
 export CGO_ENABLED=1 GOOS=android GOARCH=arm64
 
 go build -trimpath -buildmode=pie \
-  -ldflags="-s -w -X github.com/majd/ipatool/v2/cmd.version=appora-1.2.0" \
+  -ldflags="-s -w -X github.com/majd/ipatool/v2/cmd.version=appora-1.0.0" \
   -o app/src/main/jniLibs/arm64-v8a/libappora-engine.so .
 ```
 

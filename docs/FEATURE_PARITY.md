@@ -66,8 +66,8 @@ its `Files/` directory, and the bundled `ipatool-cpp` 1.3.5 CLI.
 | Purchase failures | Inline/snackbar errors | Implemented | |
 | Local record of operations | `ActivityEntity` + batch `OperationEntity` | Implemented | Local record is distinct from Apple history. |
 | Batch acquisition with per-app results | Batch screen | Implemented | |
-| Batch acquire by explicit app ID list | Batch screen → "App IDs" source | Implemented | 1.4.0: paste IDs, per-app results; paid apps that are not owned are reported as blocked. |
-| Batch download by explicit app ID list | Batch screen → "App IDs" source | Implemented | 1.4.0: `appID:versionID` pins an exact external version. |
+| Batch acquire by explicit app ID list | Batch screen → "App IDs" source | Implemented | Current release: paste IDs, per-app results; paid apps that are not owned are reported as blocked. |
+| Batch download by explicit app ID list | Batch screen → "App IDs" source | Implemented | Current release: `appID:versionID` pins an exact external version. |
 | Force acquire delisted apps (`-f`) | Not exposed | Unsupported | The Go engine build has no `--force` flag; the C++ engine did. |
 
 ## D. Apple Account purchase history

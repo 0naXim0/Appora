@@ -1,6 +1,6 @@
-# Appora 1.6.0 — Testing Report
+# Appora 1.0.0 — Testing Report
 
-Build date: 2026-12-05 · Version 1.6.0 (versionCode 7) · minSdk 29 / targetSdk 35
+Build date: 2026-12-09 · Version 1.0.0 (versionCode 16) · minSdk 29 / targetSdk 35
 
 ## 1. Automated tests (host JVM, all passing)
 
@@ -43,10 +43,7 @@ and contains **both** the v2 (`0x7109871a`) and v3 (`0xf05368c0`) signature bloc
 v1 (JAR signing) is intentionally absent: it is only required below Android 7 and
 minSdk is 29.
 
-The signing identity is the committed `appora-release.jks`; every future release
-from this project signs with the same key, so updates install over 1.6.0+ directly.
-(The 1.5.0 release carried a debug key, so a one-time uninstall is needed before
-this one — documented in KNOWN LIMITATIONS §7.)
+The v1.0.0 APK is signed with the private Appora release identity. The signing material is excluded from the public repository.
 
 ## 4. Launcher icon verification
 
@@ -77,17 +74,15 @@ upgrading:
   - search keeps its 45 s engine cap, public-catalog fallback and deduplicated
     keyed lists.
 
-## 6. Not verified in this environment (unchanged from previous releases)
+## 6. Not verified in this environment
 
 - No physical device or emulator: real Apple ID sign-in, live search over the engine,
   real IPA downloads over the network, WorkManager scheduling under OEM battery
   savers and MediaStore publication to the public Downloads folder were exercised
   at the code level but not on hardware. The purchase-history auto-sync, the
   download-ownership gate and the FairPlay inspection logic are plain Kotlin paths
-  covered by the same repository layer used by login (which is confirmed working on
-  real hardware from earlier releases).
+  covered by the same repository layer used by login.
 - Manual on-device test plan (unchanged): search + Enter; tap the search field
   repeatedly across theme changes; switch accounts and check owned badges; download
   an owned app and cancel it mid-flight; import an encrypted App Store IPA and check
-  the Encrypted chip; install the release over the debug-signed 1.5.0 (expect the
-  one-time uninstall) and over 1.6.0 (expect a clean in-place update).
+  the Encrypted chip; install the signed v1.0.0 release and verify login, downloads, and exported files on hardware.

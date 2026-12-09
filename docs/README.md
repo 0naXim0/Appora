@@ -10,127 +10,7 @@ package inspection, and honest device-compatibility reporting.
 Appora is an independent client and is not affiliated with Apple. Apple, App Store,
 iPhone, and iPad are trademarks of Apple Inc.
 
-**Current version: 1.4.0**
-
----
-
-## What's new in 1.4.0
-
-- **Acquire finally works.** In 1.3.0 every authenticated engine call that streamed a
-  progress line to stderr (`APPORA_STATUS sap=cached`) was misread as an engine error,
-  which is exactly the "App Store engine error: APPORA_STATUS sap=cached" red banner on
-  the Acquire button. The engine's real success/failure contract is JSON on stdout; 1.4.0
-  reads it correctly, treats `APPORA_*` status lines as the progress chatter they are,
-  and only falls back to stderr text (with the chatter stripped) when the engine produced
-  no JSON at all.
-- **Purchase history no longer loads forever.** The screen started in a `syncing` state
-  that its own guard prevented from ever being resolved, so the progress bar spun
-  forever. The state machine and the auto-sync are fixed, and the page loop now also
-  stops when a page adds nothing new.
-- **The Download button does something.** Downloading an app you do not own yet now
-  acquires the free license first (exactly like the Acquire button) and then queues the
-  IPA; a paid app you do not own is refused with a clear explanation instead of failing
-  silently.
-- **Batch tools by app IDs.** New "App IDs" source in the Batch screen: paste a list of
-  App Store IDs (comma, space or newline separated) and batch-acquire them into your
-  purchase history or batch-download them as IPAs. Append `appID:versionID` to pin an
-  exact version for download.
-- **Acquire explains itself.** An (i) icon next to the Acquire button explains that
-  acquiring adds a license to the Apple Account's purchase history, which then lets any
-  older iOS device signed in with the same account download the app.
-- **Edge cases are honest.** Already-owned apps are reported as "Already in your purchase
-  history" instead of looking like a failure; paid apps are reported as not acquirable
-  from here (buy on an Apple device, then download); per-app batch results show
-  acquired / already-owned / failed counts.
-- **Account management in Settings.** The gear icon's Settings screen now has a full
-  Accounts section: current account card, switch account, remove account, and add/manage
-  accounts.
-- **Search is crash-proof.** The engine path is fully shielded (any engine failure falls
-  back to Apple's public catalog), and every coroutine carries a terminal catch so no
-  engine or storage error can crash the app.
-- **19/19 unit tests pass**, including new tests that lock in the engine output contract
-  using real captured engine output as fixtures.
-
-## What's new in 1.3.0
-
-- **Sign-in actually completes now.** The store emulator inside the engine had a fatal
-  gap: when Apple answers a sign-in attempt with a server dialog (which happens for
-  **every** 2FA-enabled account on the first attempt, and for wrong passwords), the
-  emulated Apple framework reached for the `AMSError` factory, which was not
-  implemented, so the guest aborted and the sign-in hung forever. Appora 1.3.0 syncs
-  the engine with the current upstream ipatool fixes (same pinned macOS 27.0.1 / 26A434
-  profile):
-  - `AMSError` is now implemented as an `NSError` factory, so Apple's dialog replies
-    (2FA challenge, wrong password, account notices) complete with a real, structured
-    message instead of a hang;
-  - unknown class objects no longer crash string formatting;
-  - the SAP component bundle moves to the leaner v5 set (7 pinned files, roughly 80 MB
-    of CDN reads instead of about 240 MB, including the FairPlay runtime files);
-  - sign-in status lines (`APPORA_STATUS`, `APPORA_PROGRESS_*`) are preserved and keep
-    streaming into the account sheet.
-  The whole chain was re-verified end to end in a live test against Apple's servers:
-  after the one-time component preparation, a sign-in attempt returns Apple's real
-  answer (for example a clean "This Apple Account has been disabled…" for a fake
-  account) in seconds.
-- **Truly floating navigation bar.** The pill now overlays the content: screens scroll
-  edge-to-edge underneath it instead of ending on a solid scaffold strip behind the
-  bar. The pill keeps fixed-height, fixed-width slots, so tab switching never reflows
-  or glitches.
-- **Four tabs, more room.** Settings moved out of the bar (it is on the Home screen via
-  the account hero gear); the bar keeps the four core destinations: Home, Search,
-  Library, Downloads.
-- **Snappier tabs.** Navigation fades were cut to 90/60 ms (from the 700 ms default),
-  and every screen now handles system-bar insets properly (nothing draws under the
-  status bar; the last list row is never hidden behind the pill or the gesture bar).
-- **Batch operations confirmed.** Multi-select from purchase history, lists, popular
-  apps, or search, then **batch-acquire** (adds licenses to the Apple account, the
-  same thing IPA_Downloader's bulk purchase does) or **batch-download** (queues every
-  selection into the serial WorkManager download queue, auto-acquiring licenses
-  first), with pause/cancel/retry.
-
-## What's new in 1.2.0
-
-- **Fixed the sign-in "endless loading" feedback.** The first sign-in shows what the
-  engine is doing instead of a silent spinner (live status stream, persistent
-  component cache, 45-minute timeout while the one-time component preparation runs).
-- **66% smaller APK: 66 MB -> 22.5 MB.** R8 shrinking is now enabled for release
-  builds (the unused icon sets and libraries are stripped; dex 47 MB -> 3.9 MB) and the
-  Go engine stays compressed inside the APK.
-- **Smoother, glitch-free navigation.** Tab switching now uses quick 120 ms fades
-  instead of the slow 700 ms default cross-fade, the pill bar's layout no longer
-  animates (fixed-height, fixed-width slots; only colors change), and the Home tab is
-  always reachable from any other tab (it now pops back to the single Home entry
-  instead of fighting the saved-state restore).
-- **Debug vs release:** install the **release** APK for daily use. The debug build is
-  unoptimized and is naturally slower and much larger.
-
-## What's new in 1.1.0
-
-- **Fixed the Android `netlinkrib: permission denied` crash.** On Android 11+,
-  `net.Interfaces()` is denied to untrusted apps, which made the engine fail with
-  `failed to get mac address: failed to get network interfaces: route ip+net:
-  netlinkrib: permission denied`. The engine now resolves its device identity through a
-  platform hook: **Android never enumerates network interfaces at all.** A locally
-  administered unicast MAC is generated once (12 uppercase hex digits, e.g.
-  `A2B2C3D4E5F6`, locally-administered bit set, unicast bit clear) and persisted as
-  `machine-id` in the account's engine state directory, alongside the session and auth
-  tokens. The identity is reused for every future request, so the device guid is stable
-  across sessions and users do not get repeated 2FA prompts. No extra permissions are
-  needed and no rooted device is required. See
-  [docs/ENGINE_DECISION.md](docs/ENGINE_DECISION.md).
-- **Redesigned navigation bar.** The bottom bar is now a floating pill with fully
-  rounded left and right edges, anchored statically above the gesture bar. The selected
-  destination expands into a filled pill with its label; unselected destinations show
-  icon only. Every label is single-line, so the bar can never grow or wrap
-  disproportionally.
-- **Layout polish.** App cards, status chips, filter pills, selection bars, quick-action
-  tiles and section headers are all constrained to single-line text with fixed
-  minimum heights, so rows no longer stretch unevenly. List rows use an in-row overflow
-  menu instead of an overlapping button.
-- **Robustness.** Batch and purchase-history bulk actions now resolve catalog metadata
-  with one batched lookup instead of one network call per app; interrupted sign-ins no
-  longer leave orphaned engine state directories behind; re-connecting an existing Apple
-  ID replaces the old account instead of duplicating it.
+**Current version: 1.0.0**
 
 ---
 
@@ -197,8 +77,7 @@ Outputs:
 
 ### Release signing
 
-The provided APKs are signed with a debug certificate so they install directly via
-sideloading. For your own distribution, generate a release keystore:
+The published v1.0.0 APK is a signed arm64 release build. The private release keystore is excluded from this repository. For a separate distribution build, generate your own release keystore:
 
 1. Copy `keystore.properties.example` to `keystore.properties`.
 2. Generate a keystore:
@@ -211,8 +90,7 @@ sideloading. For your own distribution, generate a release keystore:
 3. Fill in `storeFile`, `storePassword`, `keyAlias`, and `keyPassword`.
 4. Run `./gradlew assembleRelease`.
 
-If `keystore.properties` is absent, the release build falls back to the debug signing
-config so CI and local experiments still work.
+If `keystore.properties` is absent, the release build uses the debug signing configuration for local development.
 
 ### Rebuilding the engine (optional)
 

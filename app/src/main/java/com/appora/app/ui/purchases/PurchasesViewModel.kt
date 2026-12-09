@@ -59,7 +59,7 @@ class PurchasesViewModel(private val container: AppContainer) : ViewModel() {
     private val query = MutableStateFlow("")
     private val filter = MutableStateFlow(PurchaseFilter.ALL)
     private val selected = MutableStateFlow<Set<Long>>(emptySet())
-    // 1.4.0: syncing starts false. In 1.3.0 the initial state was
+    // Syncing starts false so the initial state is
     // `syncing = true` while sync() refused to run under that state, so the
     // screen showed an endless progress bar and never recovered.
     private val local = MutableStateFlow(PurchasesUiState())

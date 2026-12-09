@@ -9,8 +9,7 @@ The first sign-in prepares the engine's pinned Apple components (the v5 bundle, 
 files, roughly 80 MB of CDN reads from Apple's macOS restore image) over the network.
 On a slow connection this can take several minutes; the sign-in sheet shows live
 progress and the operation runs at most once per install (the components are cached
-persistently and survive app restarts). Upgrades from 1.2.x re-run the bootstrap once
-because the pinned bundle changed (v4 -> v5).
+persistently and survive app restarts). The pinned bundle is cached persistently after the first successful bootstrap.
 
 ## 1. The Android device guid is generated, not the hardware MAC
 
@@ -77,10 +76,6 @@ every Android version Appora supports (10 through 15+). The keystore ships with 
 project (`keystore.properties`), so **every future Appora release is signed with the
 same identity and installs cleanly over the previous one**.
 
-Note for upgraders from the 1.5.0 release: that build was signed with a debug key, so
-Android requires a one-time uninstall of it before the 1.6.0 (properly signed) release
-installs. From 1.6.0 onward, updates install directly over 1.6.0+ without uninstalling.
-
 R8 shrinking and resource shrinking are enabled for release builds (~23 MB APK).
 
 ## 8. APK size and ABI
@@ -121,14 +116,12 @@ the file exists and passes verification.
   for large tablets.
 - No Wear OS, Android TV, or Android Auto targets.
 
-## 13. Apple terms and stability
+## 13. External service availability
 
 Appora uses the same unofficial App Store endpoints as ipatool. Apple can change or
 restrict these endpoints at any time. Authentication may require a fresh 2FA code, and
 heavy automated use may trigger rate limits. Appora maps rate-limit errors and never
-retries aggressively. Users are responsible for complying with Apple's terms and with the
-laws of their jurisdiction.
-
+retries aggressively. 
 ## 14. No certificate pinning
 
 The engine uses Go's standard TLS stack and Android's system trust store; OkHttp uses the

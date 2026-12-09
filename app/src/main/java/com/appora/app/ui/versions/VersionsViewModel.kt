@@ -72,7 +72,7 @@ class VersionsViewModel(
     // The live version list for the app currently on screen. The repository
     // writes each row's metadata as it resolves, and this Room flow re-emits,
     // so the screen fills in progressively instead of showing an endless
-    // spinner for minutes (the 1.4.0 "Choose version" failure).
+    // spinner for minutes.
     private val versionsFlow = state
         .flatMapLatest { current ->
             if (current.trackId == 0L) flowOf(emptyList())
