@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+captures/
+
+# Release signing secrets
+keystore.properties
+keystore/*.jks
+keystore/*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Signing material never belongs in the repository.
+*.jks
+keystore.properties

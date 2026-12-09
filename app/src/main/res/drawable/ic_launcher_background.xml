@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Appora 1.6.2 launcher background: a deep blue-to-violet diagonal gradient
+  with two faint aurora sweeps across the canvas. Deliberately quiet and
+  flat — the mark carries the icon, the background only gives it depth.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Base gradient: midnight blue through indigo into violet. -->
+    <path android:pathData="M0,0 h108 v108 h-108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="6"
+                android:startY="4"
+                android:endX="102"
+                android:endY="104">
+                <item android:offset="0.0" android:color="#FF16265C" />
+                <item android:offset="0.5" android:color="#FF31329E" />
+                <item android:offset="1.0" android:color="#FF6D35D2" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Aurora sweep 1: a broad, very soft ribbon of light. -->
+    <path
+        android:pathData="M-12,86 Q 54,48 120,70"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.07"
+        android:strokeWidth="20"
+        android:strokeLineCap="round" />
+
+    <!-- Aurora sweep 2: a thin cyan shimmer above it. -->
+    <path
+        android:pathData="M-12,68 Q 54,32 120,52"
+        android:strokeColor="#7DD3FC"
+        android:strokeAlpha="0.12"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+</vector>

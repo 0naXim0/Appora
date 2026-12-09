@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      Two complete window themes: a light one and a dark one. Theme.Appora
+      follows the system setting (the night folder maps it to the dark base).
+      Theme.Appora.Day and Theme.Appora.Night are fixed: the activity picks
+      one of them at launch from the theme chosen in Settings, so the window
+      background and the system-bar icons match the app even when its theme
+      differs from the system's dark mode setting.
+    -->
+    <style name="Base.Theme.Appora.Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/appora_light_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+    </style>
+
+    <style name="Base.Theme.Appora.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/appora_navy</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+    </style>
+
+    <style name="Theme.Appora" parent="Base.Theme.Appora.Light" />
+
+    <style name="Theme.Appora.Day" parent="Base.Theme.Appora.Light" />
+
+    <style name="Theme.Appora.Night" parent="Base.Theme.Appora.Dark" />
+
+    <!-- The launch screen keeps the brand navy in both modes: its mark is white. -->
+    <style name="Theme.Appora.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/appora_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Appora</item>
+    </style>
+</resources>

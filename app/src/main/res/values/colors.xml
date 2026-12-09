@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="appora_navy">#FF070B18</color>
+    <color name="appora_navy_light">#FFF6F7FB</color>
+    <!-- Light window background; the same tone as the Compose light theme. -->
+    <color name="appora_light_background">#FFF5F6FB</color>
+    <color name="appora_accent">#FF5B6CFF</color>
+    <color name="appora_violet">#FF8B5CF6</color>
+    <color name="ic_launcher_background">#FF0E1330</color>
+</resources>

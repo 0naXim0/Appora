@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Appora 1.6.2 launcher mark: a classic three-stroke rounded "A" — two legs
+  and a crossbar, the visual language of platform stores — drawn as pure
+  white round-capped strokes over the aurora gradient. Perfectly symmetric
+  and centred in the adaptive-icon safe zone (circle of radius 33 around
+  54,54): every stroke endpoint sits well inside it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Left leg. -->
+    <path
+        android:pathData="M37.5,77.5 L54,30.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+
+    <!-- Right leg (mirrored). -->
+    <path
+        android:pathData="M70.5,77.5 L54,30.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+
+    <!-- Crossbar, overlapping both legs; white-on-white merges into the
+         classic A silhouette. -->
+    <path
+        android:pathData="M45,63.5 L63,63.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="10"
+        android:strokeLineCap="round" />
+</vector>

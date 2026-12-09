@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- While the system is in dark mode the default theme is the dark base;
+         the explicit Day and Night themes keep their own base in every
+         configuration, so each is complete whichever mode the system is in. -->
+    <style name="Theme.Appora" parent="Base.Theme.Appora.Dark" />
+</resources>
